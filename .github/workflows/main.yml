@@ -56,3 +56,6 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -q
+         env:
+          SUPABASE_URL: https://example.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: test-only-placeholder
