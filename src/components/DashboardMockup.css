@@ -1,0 +1,154 @@
+/* Dashboard Mockup - Dark SaaS Dashboard Styling */
+.dashboard-mockup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(20, 32, 63, 0.95),
+    rgba(11, 18, 40, 0.98)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35), 0 0 35px rgba(99, 102, 241, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.dashboard-mockup .card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.dashboard-mockup .card:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);
+}
+
+.dashboard-mockup h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #94A3B8;
+  margin: 0 0 6px 0;
+  font-weight: 600;
+}
+
+.dashboard-mockup p {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+/* Career Goal */
+.dashboard-mockup .career-goal p {
+  background: linear-gradient(135deg, #FFFFFF, #93C5FD);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.25rem;
+}
+
+/* Career Readiness */
+.dashboard-mockup .career-readiness p {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #7DD3FC;
+  margin-bottom: 8px;
+}
+
+/* Next Skill */
+.dashboard-mockup .card.next-skill {
+  background: linear-gradient(
+    135deg,
+    rgba(79, 140, 255, 0.16),
+    rgba(139, 92, 246, 0.16)
+  );
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.dashboard-mockup .card.next-skill p {
+  color: #C4B5FD;
+  font-size: 1.15rem;
+}
+
+/* Skill Progress & Items */
+.dashboard-mockup .skill-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dashboard-mockup .skill-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-mockup .skill-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #E2E8F0;
+  min-width: 80px;
+}
+
+.dashboard-mockup .skill-percent {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #94A3B8;
+  min-width: 35px;
+  text-align: right;
+}
+
+.dashboard-mockup .progress-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+  margin: 0;
+}
+
+.dashboard-mockup .progress-bar .filled {
+  height: 100%;
+  background: linear-gradient(90deg, #4F8CFF 0%, #6366F1 50%, #8B5CF6 100%);
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+/* Floating Card for Simple mode */
+.dashboard-mockup .floating-card.skill-gap-found {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(244, 63, 94, 0.18));
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-top: 4px;
+}
+
+.dashboard-mockup .floating-card.skill-gap-found h5 {
+  color: #FDA4AF;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dashboard-mockup .floating-card.skill-gap-found p {
+  color: #FFE4E6;
+  font-size: 0.95rem;
+  font-weight: 600;
+}

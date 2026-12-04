@@ -1,0 +1,49 @@
+/* src/pages/NotFound.css */
+
+.not-found-page {
+  padding: var(--space-16) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.not-found-card {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-8);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.not-found-code {
+  font-size: 5rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: var(--space-3);
+}
+
+.not-found-title {
+  font-size: 2rem;
+  color: #FFFFFF;
+  margin-bottom: var(--space-3);
+}
+
+.not-found-sub {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-8);
+}
+
+.not-found-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}

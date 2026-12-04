@@ -1,0 +1,11 @@
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cloudpulse-frontend:v1
+    container_name: cloudpulse-web-compose
+    ports:
+      - "8080:80"
+    restart: unless-stopped

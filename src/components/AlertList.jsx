@@ -1,0 +1,4 @@
+import { ArrowRight } from 'lucide-react';
+export default function AlertList({ alerts }) {
+  return <section className="list-card"><header><div><h3>Recent alerts</h3><p>Latest infrastructure incidents</p></div><button>View all <ArrowRight size={14}/></button></header><div className="alert-list">{alerts.slice(0,5).map(a=><div className="alert-row" key={a.id}><div className={`severity-line ${a.severity.toLowerCase()}`} /><div className="alert-main"><strong>{a.title}</strong><small>{a.server}</small></div><span className={`badge ${a.severity.toLowerCase()}`}>{a.severity}</span><div className="alert-meta"><b>{a.status}</b><small>{a.time}</small></div></div>)}</div></section>
+}
