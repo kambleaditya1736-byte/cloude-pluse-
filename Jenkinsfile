@@ -25,9 +25,41 @@ pipeline {
                         python3 -m venv .venv
                         . .venv/bin/activate
                         pip install -r requirements.txt
+
                         SUPABASE_URL=https://example.supabase.co \
                         SUPABASE_SERVICE_ROLE_KEY=test-only-placeholder \
                         python -m pytest -q
+                    '''
+                }
+            }
+        }
+
+        stage('Docker Build and Push') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-creds',
+                        usernameVariable: 'DOCKERHUB_USER',
+                        passwordVariable: 'DOCKERHUB_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+
+                        IMAGE="$DOCKERHUB_USER/cloudpulse-frontend"
+
+                        docker build \
+                            -t "$IMAGE:$BUILD_NUMBER" \
+                            -t "$IMAGE:latest" .
+
+                        echo "$DOCKERHUB_TOKEN" | docker login \
+                            --username "$DOCKERHUB_USER" \
+                            --password-stdin
+
+                        trap 'docker logout >/dev/null 2>&1 || true' EXIT
+
+                        docker push "$IMAGE:$BUILD_NUMBER"
+                        docker push "$IMAGE:latest"
                     '''
                 }
             }
@@ -43,3 +75,4 @@ pipeline {
         }
     }
 }
+
