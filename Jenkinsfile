@@ -1,4 +1,4 @@
-
+cat > Jenkinsfile <<'EOF'
 pipeline {
     agent any
 
@@ -45,7 +45,6 @@ pipeline {
                 ]) {
                     sh '''
                         set +x
-
                         IMAGE="$DOCKERHUB_USER/cloudpulse-frontend"
 
                         docker build \
@@ -64,6 +63,23 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy with Docker Compose') {
+            steps {
+                echo 'Deploying CloudPulse'
+                sh '''
+                    export IMAGE_TAG="$BUILD_NUMBER"
+
+                    docker compose pull frontend
+                    docker compose up -d --no-build --force-recreate frontend
+
+                    sleep 3
+                    curl -fsS http://localhost:8080/ > /dev/null
+
+                    echo "CloudPulse deployed successfully!"
+                '''
+            }
+        }
     }
 
     post {
@@ -75,4 +91,4 @@ pipeline {
         }
     }
 }
-
+EOF

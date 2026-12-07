@@ -1,10 +1,7 @@
 
 services:
   frontend:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: cloudpulse-frontend:v1
+    image: alix002/cloudpulse-frontend:${IMAGE_TAG:-latest}
     container_name: cloudpulse-web-compose
     ports:
       - "8080:80"
