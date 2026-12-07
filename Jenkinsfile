@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -11,9 +12,15 @@ pipeline {
 
         stage('Frontend Build') {
             steps {
-                echo 'Building CloudPulse frontend'
-                sh 'npm ci'
-                sh 'npm run build'
+                withCredentials([
+                    string(credentialsId: 'supabase-url', variable: 'VITE_SUPABASE_URL'),
+                    string(credentialsId: 'supabase-anon-key', variable: 'VITE_SUPABASE_ANON_KEY')
+                ]) {
+                    sh '''
+                        npm ci
+                        npm run build
+                    '''
+                }
             }
         }
 
@@ -40,13 +47,17 @@ pipeline {
                         credentialsId: 'dockerhub-creds',
                         usernameVariable: 'DOCKERHUB_USER',
                         passwordVariable: 'DOCKERHUB_TOKEN'
-                    )
+                    ),
+                    string(credentialsId: 'supabase-url', variable: 'VITE_SUPABASE_URL'),
+                    string(credentialsId: 'supabase-anon-key', variable: 'VITE_SUPABASE_ANON_KEY')
                 ]) {
                     sh '''
                         set +x
                         IMAGE="$DOCKERHUB_USER/cloudpulse-frontend"
 
                         docker build \
+                            --build-arg VITE_SUPABASE_URL="$VITE_SUPABASE_URL" \
+                            --build-arg VITE_SUPABASE_ANON_KEY="$VITE_SUPABASE_ANON_KEY" \
                             -t "$IMAGE:$BUILD_NUMBER" \
                             -t "$IMAGE:latest" .
 
