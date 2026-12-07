@@ -73,7 +73,7 @@ pipeline {
                     docker compose up -d --no-build --force-recreate frontend
 
                     sleep 3
-                    curl -fsS http://localhost:8080/ > /dev/null
+                    curl -fsS http://localhost:8081/ > /dev/null
 
                     echo "CloudPulse deployed successfully!"
                 '''

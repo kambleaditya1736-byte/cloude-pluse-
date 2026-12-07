@@ -4,5 +4,5 @@ services:
     image: alix002/cloudpulse-frontend:${IMAGE_TAG:-latest}
     container_name: cloudpulse-web-compose
     ports:
-      - "8080:80"
+      - "8081:80"
     restart: unless-stopped
